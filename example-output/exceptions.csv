@@ -1,0 +1,11 @@
+rule,participant_id,visit_id,visit_code,source_file,source_record,observed,expected
+OUTSIDE_VISIT_WINDOW,DEMO-002,V003,D14,visits.csv,4,Day 10,Day 11 through 17
+DUPLICATE_VISIT,DEMO-003,V005,D14,visits.csv,6,2 matching records,One record per scheduled visit
+DUPLICATE_VISIT,DEMO-003,V006,D14,visits.csv,7,2 matching records,One record per scheduled visit
+MISSING_VISIT,DEMO-003,,D30,participants.csv,4,No visit record by cutoff,Visit window closed 2025-02-19
+INVALID_VISIT_DATE,DEMO-004,V007,D14,visits.csv,8,2025-02-30,Calendar date in YYYY-MM-DD
+MISSING_VISIT_DATE,DEMO-004,V008,D30,visits.csv,9,,Calendar date in YYYY-MM-DD
+AFTER_SNAPSHOT,DEMO-005,V010,D30,visits.csv,11,2025-03-22,Visit date on or before 2025-03-15
+UNKNOWN_VISIT_CODE,DEMO-006,V013,UNSCHEDULED,visits.csv,14,UNSCHEDULED,Visit code defined in visit_windows
+INVALID_BASELINE_DATE,DEMO-007,,,participants.csv,8,2025-02-30,Calendar date in YYYY-MM-DD
+UNKNOWN_PARTICIPANT,DEMO-999,V014,D14,visits.csv,15,DEMO-999,Matching participant in participants.csv
