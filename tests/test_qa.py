@@ -1,9 +1,9 @@
 import csv
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 from run_qa import CUTOFF, ROOT, audit, iso_date
 
@@ -57,7 +57,7 @@ class StudyQaTest(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertIn("10 findings across 7 participants and 15 visits", result.stdout)
-            for filename in ("report.md", "exceptions.csv"):
+            for filename in ("report.md", "exceptions.csv", "schedule.csv"):
                 self.assertEqual(
                     (Path(directory) / filename).read_bytes(),
                     (ROOT / "example-output" / filename).read_bytes(),
@@ -78,8 +78,11 @@ class StudyQaTest(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
-            with (root / "out/exceptions.csv").open(newline="", encoding="utf-8") as output:
-                self.assertEqual(list(csv.DictReader(output)), [])
+            for filename in ("exceptions.csv", "schedule.csv"):
+                with (root / "out" / filename).open(newline="", encoding="utf-8") as output:
+                    reader = csv.DictReader(output)
+                    self.assertTrue(reader.fieldnames)
+                    self.assertEqual(list(reader), [])
 
     def test_repeated_primary_identifier_fails_with_source_context(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -24,9 +24,25 @@ The header order is fixed. Identifier and code fields must be nonempty without s
 
 Both window boundaries are inclusive. A missing follow-up is flagged only when its latest day is before the snapshot date and no matching visit row is present by that date. A matching row with an unparseable or blank date gets a date finding and counts as a recorded follow-up for completeness. Dates after the cutoff receive a snapshot finding and do not count as recorded by the cutoff.
 
-Duplicate checks flag every row with the same known participant and scheduled visit code. Date and timing findings can overlap with duplicate findings. An invalid baseline prevents calculation of that participant’s visit windows. The tool does not establish which source record is correct or decide protocol deviations.
+Duplicate checks flag every row with the same known participant and scheduled visit code. Date and timing findings can overlap with duplicate findings. A missing or invalid baseline triggers `INVALID_BASELINE_DATE`. A valid baseline later than the cutoff triggers `BASELINE_AFTER_SNAPSHOT`. Both prevent timing and missing-visit checks for that participant. Independent visit date and duplicate checks still run. The tool does not establish which source record is correct or decide protocol deviations.
 
-## Output fields
+## Follow-up schedule
+
+The [schedule query](../sql/schedule.sql) produces one row in `schedule.csv` per participant and scheduled code. The `source_record` points to the participant export. The inclusive `window_start` and `window_end` are blank when the baseline needs review. The counts cover all matching rows (`exported_rows`), those with a valid date through the cutoff (`dated_by_cutoff`) and those with a blank or invalid date (`unresolved_dates`). The remainder have future dates.
+
+The first matching condition determines the status.
+
+| Status | Condition |
+| --- | --- |
+| `BASELINE_REVIEW` | Baseline missing, invalid or after the cutoff |
+| `RECORDED` | At least one dated record by the cutoff, even if early, late or duplicated |
+| `DATE_REVIEW` | Only unresolved dates or a combination of unresolved and future dates |
+| `MISSING` | Window closed before the cutoff and no qualifying record |
+| `PENDING` | Window has yet to open or is still open, with no qualifying record |
+
+Only `MISSING` generates a `MISSING_VISIT` finding. See `exceptions.csv` for individual errors, including problems on duplicate rows.
+
+## Exception fields
 
 | Field | Meaning |
 | --- | --- |

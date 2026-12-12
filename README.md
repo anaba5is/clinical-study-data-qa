@@ -2,7 +2,7 @@
 
 A reproducible check of two study exports before handing them to a research coordinator. Python validates calendar dates, and SQLite reconciles recorded follow-ups against an invented visit schedule.
 
-The demo found **10 exceptions across 7 participants and 15 visit records**. [Summary report](example-output/report.md) · [Row-level findings](example-output/exceptions.csv)
+The demo found **10 exceptions across 7 participants and 15 visit records**. [Summary report](example-output/report.md) · [Row-level findings](example-output/exceptions.csv) · [Follow-up schedule](example-output/schedule.csv)
 
 ## Run the demo
 
@@ -12,11 +12,23 @@ Run from this directory with Python 3.10 or later.
 python3 run_qa.py
 ```
 
-The command reads the two fixture CSVs in `data/` and writes `build/qa/report.md` and `build/qa/exceptions.csv`. The fixture uses a fixed cutoff of March 15, 2025, so results are reproducible. No packages or services are needed.
+The command reads the two fixture CSVs in `data/` and writes `report.md`, `exceptions.csv` and `schedule.csv` under `build/qa/`. The fixture uses a fixed cutoff of March 15, 2025, so results are reproducible. No packages or services are needed.
 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
+
+## Account for every follow-up
+
+The 15 exported visits correspond to 14 scheduled follow-ups across seven participants. The [schedule](example-output/schedule.csv) has one row per participant and visit code, so duplicates never inflate the count. Unknown participants and unexpected codes appear only in the exceptions.
+
+For the seven day-30 follow-ups, three have a dated record by the cutoff. One has a blank date, one is still pending, one is missing and one has an invalid baseline. Move the cutoff forward to see how an exported future visit becomes a recorded one.
+
+```sh
+python3 run_qa.py --as-of 2025-03-22 --output-dir build/march-22
+```
+
+On March 22, DEMO-005’s day-30 visit changes from `PENDING` to `RECORDED` and the exception count falls to nine.
 
 ## Review the findings
 

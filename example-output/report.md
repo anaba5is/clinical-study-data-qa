@@ -4,9 +4,21 @@ Snapshot date **2025-03-15**
 
 Reviewed **7 participants** and **15 visit records**. Found **10 exceptions**.
 
+## Follow-up status
+
+| Visit | Recorded | Date review | Pending | Missing | Baseline review |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| D14 | 5 | 1 | 0 | 0 | 1 |
+| D30 | 3 | 1 | 1 | 1 | 1 |
+
+Each participant counts once per scheduled visit. Recorded visits can still have timing or duplicate findings. See [schedule.csv](schedule.csv) for the windows and counts.
+
+## Exceptions
+
 | Check | Exceptions |
 | --- | ---: |
 | Visit dated after snapshot | 1 |
+| Baseline dated after snapshot | 0 |
 | Duplicate participant and visit code | 2 |
 | Missing or invalid baseline date | 1 |
 | Invalid visit date | 1 |
@@ -18,4 +30,4 @@ Reviewed **7 participants** and **15 visit records**. Found **10 exceptions**.
 
 Use [exceptions.csv](exceptions.csv) to trace each finding to its source record. Review baseline and date issues before resolving visit timing or completeness.
 
-Counts are findings. One record can trigger multiple checks. All records and visit rules in this example are invented for training.
+One record can trigger multiple checks. All records and visit rules in this example are invented for training.
